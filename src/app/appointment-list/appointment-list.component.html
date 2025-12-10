@@ -1,1 +1,23 @@
-<p>{{appointment.toString()}}</p>
+<div>
+    <h1>Appointment List</h1>
+</div>
+
+<div>
+    <input [(ngModel)]="appointments[0].title" type="text" placeholder="Title" /><br />
+    <input [(ngModel)]="appointments[0].date" type="date" placeholder="Date" /><br />
+    <input [(ngModel)]="appointments[0].location" type="text" placeholder="Location" /><br />
+    <input [(ngModel)]="appointments[0].description" type="text" placeholder="Description" />
+</div>
+<div><button>Add Appointment</button></div>
+
+<div *ngFor="let appointment of appointments" class="appointment-card">
+    <h2>{{appointment.title}}</h2>
+    <p><strong>Date:</strong> {{appointment.date | date:'fullDate'}}</p>
+    <p><strong>Location:</strong> {{appointment.location}}</p>
+    <p><strong>Description:</strong> {{appointment.description}}</p>
+</div>
+
+<!-- <p>{{appointments[0].title}}</p>
+<p>{{appointments[0].date}}</p>
+<p>{{appointments[0].location}}</p>
+<p>{{appointments[0].description}}</p> -->

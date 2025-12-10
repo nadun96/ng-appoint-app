@@ -7,12 +7,13 @@ import { Appointment } from '../models/appointment';
   styleUrls: ['./appointment-list.component.css']
 })
 export class AppointmentListComponent {
-  appointment: Appointment = {
-    id: 1,
-    title: 'Doctor Appointment',
-    date: new Date(),
-    location: 'Clinic',
-    description: 'Annual check-up'
-  };
-
+  appointments: Appointment[] = [
+    {
+      id: 1,
+      title: 'Doctor Appointment',
+      date: new Date(),
+      location: 'Clinic',
+      description: 'Annual check-up'
+    }
+  ];
 }
