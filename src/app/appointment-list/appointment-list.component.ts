@@ -14,15 +14,18 @@ export class AppointmentListComponent {
   addAppointment() {
     const newAppointment: Appointment = {
       id: this.appointments.length + 1,
-      title: this.appointment.title,
+      title: this.appointment.title.trim(),
       date: this.appointment.date,
-      location: this.appointment.location,
-      description: this.appointment.description
+      location: this.appointment.location.trim(),
+      description: this.appointment.description ? this.appointment.description.trim() : '',
     };
     this.appointments.push(newAppointment);
+    this.appointment = { id: 0, title: '', date: new Date(), location: '', description: '' };
+    localStorage.setItem('appointments', JSON.stringify(this.appointments));
   }
 
   deleteAppointment(id: number) {
     this.appointments = this.appointments.filter(appointment => appointment.id !== id);
+    localStorage.setItem('appointments', JSON.stringify(this.appointments));
   }
 }
