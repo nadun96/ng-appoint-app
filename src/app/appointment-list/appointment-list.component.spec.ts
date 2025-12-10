@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { FormsModule } from '@angular/forms';
 
 import { AppointmentListComponent } from './appointment-list.component';
 
@@ -8,6 +9,7 @@ describe('AppointmentListComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
+      imports: [FormsModule],
       declarations: [AppointmentListComponent]
     });
     fixture = TestBed.createComponent(AppointmentListComponent);

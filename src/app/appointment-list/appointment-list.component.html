@@ -1,21 +1,42 @@
-<div>
-    <h1>Appointment List</h1>
+<div class="container-fluid text-center my-4">
+    <h1 class="h1 header">Appointment Creator</h1>
 </div>
 
-<div>
-    <input [(ngModel)]="appointment.title" type="text" placeholder="Title" /><br />
-    <input [(ngModel)]="appointment.date" type="date" placeholder="Date" /><br />
-    <input [(ngModel)]="appointment.location" type="text" placeholder="Location" /><br />
-    <input [(ngModel)]="appointment.description" type="text" placeholder="Description" />
+<div class="container appointment-form-area p-4 shadow-sm">
+    <div class="row g-3">
+        <div class="col-sm-6">
+            <input class="form-control form-control-custom" [(ngModel)]="appointment.title" type="text"
+                placeholder="Title" />
+        </div>
+        <div class="col-sm-6">
+            <input class="form-control form-control-custom" [(ngModel)]="appointment.date" type="datetime-local"
+                placeholder="Date" />
+        </div>
+        <div class="col-sm-6">
+            <input class="form-control form-control-custom" [(ngModel)]="appointment.location" type="text"
+                placeholder="Location" />
+        </div>
+        <div class="col-sm-6">
+            <textarea class="form-control form-control-custom" [(ngModel)]="appointment.description"
+                placeholder="Description" rows="1"></textarea>
+        </div>
+        <div class="col-12 text-center">
+            <button class="btn submit-btn" (click)="addAppointment()">Add Appointment</button>
+        </div>
+    </div>
 </div>
-<div><button (click)="addAppointment()">Add Appointment</button></div>
 
-<ul *ngFor="let appointment of appointments; index as i" class="appointment-card">
-    <li>
-        <span><strong>Title:</strong>{{appointment.title}}</span> ,
-        <span><strong>Date:</strong> {{appointment.date | date:'dd.MM.yyyy'}}</span> ,
-        <span><strong>Location:</strong> {{appointment.location}}</span> ,
-        <span><strong>Description:</strong> {{appointment.description}}</span>
-        <span><button (click)="deleteAppointment(appointment.id)">Delete</button></span>
-    </li>
-</ul>
+<div class="container appointment-list-area mt-4">
+    <h2 class="h2 header text-center my-3">Appointments List</h2>
+    <ul class="list-unstyled appointments-list">
+        <li *ngFor="let appointment of appointments" class="appointment-card shadow-sm">
+            <div class="appointment-info">
+                <p><strong>Title:</strong> {{appointment.title || '—'}}</p>
+                <p><strong>Date:</strong> {{appointment.date | date:'dd.MM.yyyy HH:mm'}}</p>
+                <p><strong>Location:</strong> {{appointment.location || '—'}}</p>
+                <p><strong>Description:</strong> {{appointment.description || '—'}}</p>
+            </div>
+            <button class="btn delete-btn" (click)="deleteAppointment(appointment.id)">Delete</button>
+        </li>
+    </ul>
+</div>
