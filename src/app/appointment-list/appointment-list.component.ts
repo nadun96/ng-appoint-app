@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Appointment } from '../models/appointment';
 
 @Component({
@@ -6,7 +6,7 @@ import { Appointment } from '../models/appointment';
   templateUrl: './appointment-list.component.html',
   styleUrls: ['./appointment-list.component.css']
 })
-export class AppointmentListComponent {
+export class AppointmentListComponent implements OnInit {
   appointments: Appointment[] = [];
 
   appointment: Appointment = { id: 0, title: '', date: new Date(), location: '', description: '' };
@@ -27,5 +27,11 @@ export class AppointmentListComponent {
   deleteAppointment(id: number) {
     this.appointments = this.appointments.filter(appointment => appointment.id !== id);
     localStorage.setItem('appointments', JSON.stringify(this.appointments));
+  }
+
+  // Load appointments from local storage on component initialization
+  ngOnInit(): void {
+    const storedAppointments = localStorage.getItem('appointments');
+    this.appointments = storedAppointments ? JSON.parse(storedAppointments) : [];
   }
 }
